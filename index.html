@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CET138 ePortfolio — Gonish Gurung</title>
+  <meta name="description" content="CET138 Full Stack Development — ePortfolio showcasing HTML, CSS, Bootstrap, and JavaScript." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <h1 class="brand">CET138 ePortfolio <span class="muted"><br>— Gonish Gurung</span></span></h1>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="pages/fullstack.html">What is Full Stack?</a></li>
+          <li><a href="pages/html-demo.html">HTML</a></li>
+          <li><a href="pages/css-demo.html">CSS</a></li>
+          <li><a href="pages/bootstrap-demo.html">Bootstrap</a></li>
+          <li><a href="pages/js-demo.html">JavaScript</a></li>
+        </ul>
+      </nav>
+      <button id="themeToggle" class="btn ghost" aria-pressed="false" aria-label="Toggle dark mode">🌓</button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="intro-card">
+      <h2>Welcome!</h2>
+      <p>This ePortfolio showcases my understanding of the CET138 Full Stack Development topics. Explore the sections below for explanations and working examples hosted within this portfolio.</p>
+      <div class="chips" role="list" aria-label="Technologies">
+        <span role="listitem" class="chip">HTML5</span>
+        <span role="listitem" class="chip">CSS3</span>
+        <span role="listitem" class="chip">Bootstrap 5</span>
+        <span role="listitem" class="chip">JavaScript (ES2023)</span>
+        <span role="listitem" class="chip">Accessibility</span>
+        <span role="listitem" class="chip">Responsive Design</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>What is Full Stack Development?</h3>
+        <p>A concise overview of client-side and server-side responsibilities, typical stacks, and how they interact.</p>
+        <a class="btn" href="pages/fullstack.html">Read Overview</a>
+      </article>
+
+      <article class="card">
+        <h3>HTML</h3>
+        <p>Semantic structure, accessible forms, tables, and media. See live examples and annotated code.</p>
+        <a class="btn" href="pages/html-demo.html">Open HTML Demo</a>
+      </article>
+
+      <article class="card">
+        <h3>CSS</h3>
+        <p>Layout with Grid/Flexbox, custom properties, theming, and animations with interactive controls.</p>
+        <a class="btn" href="pages/css-demo.html">Open CSS Demo</a>
+      </article>
+
+      <article class="card">
+        <h3>Bootstrap Framework</h3>
+        <p>Responsive grid, components, utilities, and a modal example — all via CDN, no build step required.</p>
+        <a class="btn" href="pages/bootstrap-demo.html">Open Bootstrap Demo</a>
+      </article>
+
+      <article class="card">
+        <h3>JavaScript</h3>
+        <p>DOM manipulation, localStorage To‑Do app, and a fetch() example reading JSON content.</p>
+        <a class="btn" href="pages/js-demo.html">Open JavaScript Demo</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container small">
+      <p>© <span id="year">2025</span> Gonish Gurung · CET138 Full Stack Development.</p>
+      <p><strong>Submission:</strong> Aug 29,2025</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

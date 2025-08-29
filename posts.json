@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "title": "Welcome",
+    "body": "This JSON was fetched with JavaScript."
+  },
+  {
+    "id": 2,
+    "title": "CET138",
+    "body": "Evidence of using fetch() to load data and render it."
+  },
+  {
+    "id": 3,
+    "title": "Accessibility",
+    "body": "ARIA live regions announce loading state."
+  },
+  {
+    "id": 4,
+    "title": "localStorage",
+    "body": "The to-do list persists in your browser."
+  },
+  {
+    "id": 5,
+    "title": "Bootstrap",
+    "body": "See responsive components on the Bootstrap page."
+  },
+  {
+    "id": 6,
+    "title": "CSS",
+    "body": "Custom properties let you theme interactively."
+  }
+]

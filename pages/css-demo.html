@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSS Demo — CET138 ePortfolio</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">CSS Demo</h1>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="fullstack.html">Full Stack</a></li>
+          <li><a href="html-demo.html">HTML</a></li>
+          <li><a aria-current="page" href="css-demo.html">CSS</a></li>
+          <li><a href="bootstrap-demo.html">Bootstrap</a></li>
+          <li><a href="js-demo.html">JavaScript</a></li>
+        </ul>
+      </nav>
+      <button id="themeToggle" class="btn ghost" aria-pressed="false" aria-label="Toggle dark mode">🌓</button>
+    </div>
+  </header>
+
+  <main class="container page">
+    <article class="prose">
+      <h2>Custom Properties & Theming</h2>
+      <p>Adjust the hue to see live theming powered by CSS variables:</p>
+
+      <div class="example">
+        <header>Theme Controls</header>
+        <div class="controls">
+          <label for="hue">Primary Hue</label>
+          <input id="hue" type="range" min="0" max="360" value="225" />
+          <button class="btn ghost" id="resetHue" type="button">Reset</button>
+        </div>
+        <div class="preview" id="preview">Preview area</div>
+      </div>
+
+      <h2>Layout with Grid & Flexbox</h2>
+      <p>Cards below demonstrate a responsive grid. Resize the window to see columns adapt.</p>
+      <div class="grid">
+        <div class="card"><h3>Card One</h3><p>Auto-flow, gap-controlled layout with CSS Grid.</p></div>
+        <div class="card"><h3>Card Two</h3><p>Cards wrap as needed for smaller screens.</p></div>
+        <div class="card"><h3>Card Three</h3><p>Clean spacing and consistent typography.</p></div>
+        <div class="card"><h3>Card Four</h3><p>Rounded corners and soft shadows.</p></div>
+        <div class="card"><h3>Card Five</h3><p>Accessible contrast ratios.</p></div>
+      </div>
+
+      <h2>Micro-interactions</h2>
+      <p>Buttons use transitions and hover/focus states. Focus rings ensure keyboard accessibility.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container small">
+      <p>Back to <a href="../index.html">ePortfolio home</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Simple CSS variable demo: update --primary based on hue slider
+    const hue = document.getElementById('hue');
+    const reset = document.getElementById('resetHue');
+    const root = document.documentElement;
+    const preview = document.getElementById('preview');
+
+    function applyHue(val) { root.style.setProperty('--primary', `oklch(0.72 0.16 ${'${'}${''}${'}'} ${val})`); }
+    // Fallback using hsl if oklch isn't supported:
+    function applyHueFallback(val) { root.style.setProperty('--primary', `hsl(${val} 90% 60%)`); }
+
+    function setHue(val) {
+      try { applyHue(val); } catch(e) { applyHueFallback(val); }
+      preview.style.borderColor = getComputedStyle(root).getPropertyValue('--primary');
+    }
+    hue.addEventListener('input', e => setHue(e.target.value));
+    reset.addEventListener('click', () => { hue.value = 225; setHue(225); });
+    setHue(hue.value);
+  </script>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

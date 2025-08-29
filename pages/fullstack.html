@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What is Full Stack Development? — CET138 ePortfolio</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">What is Full Stack Development?</h1>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="../index.html">Home</a></li>
+          <li><a aria-current="page" href="fullstack.html">Full Stack</a></li>
+          <li><a href="html-demo.html">HTML</a></li>
+          <li><a href="css-demo.html">CSS</a></li>
+          <li><a href="bootstrap-demo.html">Bootstrap</a></li>
+          <li><a href="js-demo.html">JavaScript</a></li>
+        </ul>
+      </nav>
+      <button id="themeToggle" class="btn ghost" aria-pressed="false" aria-label="Toggle dark mode">🌓</button>
+    </div>
+  </header>
+
+  <main class="container page">
+    <article class="prose">
+      <h2>Overview</h2>
+      <p><strong>Full stack development</strong> covers both the <em>front end</em> (what the user sees and interacts with) and the <em>back end</em> (servers, databases, APIs, and application logic). A full stack developer can design data models, build REST/JSON APIs, and craft accessible, responsive user interfaces that consume those APIs.</p>
+
+      <div class="example">
+        <header>Stack Example</header>
+        <ul>
+          <li><strong>Front End:</strong> HTML for structure, CSS/Bootstrap for styling & layout, JavaScript for interactivity.</li>
+          <li><strong>Back End:</strong> Node.js/Express (or similar) exposes endpoints like <code>/api/posts</code>.</li>
+          <li><strong>Database:</strong> PostgreSQL/MongoDB for persistent storage.</li>
+          <li><strong>DevOps:</strong> Git for version control, deployment to a web host or cloud platform.</li>
+        </ul>
+      </div>
+
+      <h3>How the parts interact</h3>
+      <p>The browser sends an HTTP request (e.g., <code>GET /api/posts</code>). The backend authenticates, queries a database, and returns JSON. JavaScript updates the DOM without a full page reload (via <code>fetch()</code>), providing a smooth UX.</p>
+
+      <h3>Why this ePortfolio fits the brief</h3>
+      <ul>
+        <li>Shows semantic HTML, accessible forms, and structured tables.</li>
+        <li>Demonstrates modern CSS (custom properties, Grid/Flexbox, theming).</li>
+        <li>Uses Bootstrap CDN to exhibit responsive components and utilities.</li>
+        <li>Implements JavaScript examples: DOM manipulation, localStorage, and <code>fetch()</code>.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container small">
+      <p>Back to <a href="../index.html">ePortfolio home</a>.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

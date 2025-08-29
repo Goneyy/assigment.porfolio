@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTML Demo — CET138 ePortfolio</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">HTML Demo</h1>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="fullstack.html">Full Stack</a></li>
+          <li><a aria-current="page" href="html-demo.html">HTML</a></li>
+          <li><a href="css-demo.html">CSS</a></li>
+          <li><a href="bootstrap-demo.html">Bootstrap</a></li>
+          <li><a href="js-demo.html">JavaScript</a></li>
+        </ul>
+      </nav>
+      <button id="themeToggle" class="btn ghost" aria-pressed="false" aria-label="Toggle dark mode">🌓</button>
+    </div>
+  </header>
+
+  <main class="container page">
+    <article class="prose">
+      <h2>Semantic Structure</h2>
+      <p>This page uses semantic landmarks (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>) to improve accessibility and SEO. Below is a simple article with nested headings:</p>
+      <section class="example">
+        <header>Article Example</header>
+        <article>
+          <h3>Why semantics matter</h3>
+          <p>Assistive technologies rely on structure to help users navigate content efficiently.</p>
+        </article>
+      </section>
+
+      <h2>Accessible Form</h2>
+      <p>Labels are explicitly associated with inputs; required fields include the <code>required</code> attribute and helpful hints.</p>
+      <form class="example" onsubmit="event.preventDefault(); alert('Submitted!');">
+        <header>Contact Form</header>
+        <label for="name">Name <span aria-hidden="true">*</span></label>
+        <input id="name" name="name" required placeholder="Jane Doe" />
+
+        <label for="email">Email <span aria-hidden="true">*</span></label>
+        <input id="email" name="email" type="email" required placeholder="jane@example.com" inputmode="email" />
+
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic">
+          <option>General</option>
+          <option>Support</option>
+          <option>Feedback</option>
+        </select>
+
+        <label for="msg">Message</label>
+        <textarea id="msg" name="msg" rows="4" placeholder="Write your message..."></textarea>
+
+        <button class="btn" type="submit">Send</button>
+      </form>
+
+      <h2>Table with Caption and Headings</h2>
+      <div class="example">
+        <header>Module Topics</header>
+        <table>
+          <caption>Key Topics Covered</caption>
+          <thead>
+            <tr><th scope="col">Topic</th><th scope="col">Purpose</th><th scope="col">Evidence</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>HTML</td><td>Semantic structure</td><td>This page</td></tr>
+            <tr><td>CSS</td><td>Layout and theming</td><td><a href="css-demo.html">CSS Demo</a></td></tr>
+            <tr><td>Bootstrap</td><td>Responsive components</td><td><a href="bootstrap-demo.html">Bootstrap Demo</a></td></tr>
+            <tr><td>JavaScript</td><td>Interactivity and APIs</td><td><a href="js-demo.html">JS Demo</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container small">
+      <p>Back to <a href="../index.html">ePortfolio home</a>.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

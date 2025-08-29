@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JavaScript Demo — CET138 ePortfolio</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">JavaScript Demo</h1>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="fullstack.html">Full Stack</a></li>
+          <li><a href="html-demo.html">HTML</a></li>
+          <li><a href="css-demo.html">CSS</a></li>
+          <li><a href="bootstrap-demo.html">Bootstrap</a></li>
+          <li><a aria-current="page" href="js-demo.html">JavaScript</a></li>
+        </ul>
+      </nav>
+      <button id="themeToggle" class="btn ghost" aria-pressed="false" aria-label="Toggle dark mode">🌓</button>
+    </div>
+  </header>
+
+  <main class="container page">
+    <article class="prose">
+      <h2>1) To‑Do List (localStorage)</h2>
+      <p>This demo uses DOM APIs and <code>localStorage</code> for persistence. Items can be added, toggled, and removed.</p>
+
+      <div class="example" id="todoApp">
+        <header>To‑Do</header>
+        <form id="todoForm" class="controls" aria-label="Add a new task">
+          <label for="todoInput" class="visually-hidden">Task</label>
+          <input id="todoInput" name="todo" placeholder="Add a task…" required />
+          <button class="btn" type="submit">Add</button>
+          <button class="btn ghost" type="button" id="clearDone">Clear completed</button>
+        </form>
+        <ul id="todoList" aria-live="polite"></ul>
+      </div>
+
+      <h2>2) Fetch Example (JSON)</h2>
+      <p>Fetch a small JSON file and render it:</p>
+      <div class="example">
+        <header>Posts</header>
+        <div class="controls">
+          <button class="btn" id="loadPosts">Load posts.json</button>
+          <span id="status" class="muted" role="status" aria-live="polite"></span>
+        </div>
+        <ul id="posts"></ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container small">
+      <p>Back to <a href="../index.html">ePortfolio home</a>.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+  <script>
+  // ---------------- To‑Do App ----------------
+  const listEl = document.getElementById('todoList');
+  const formEl = document.getElementById('todoForm');
+  const inputEl = document.getElementById('todoInput');
+  const clearDoneBtn = document.getElementById('clearDone');
+  const STORAGE_KEY = 'cet138.todos';
+
+  function loadTodos() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? []; }
+    catch { return []; }
+  }
+  function saveTodos(items) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  }
+  function render(items) {
+    listEl.innerHTML = '';
+    if (!items.length) {
+      const li = document.createElement('li');
+      li.className = 'muted';
+      li.textContent = 'No tasks yet. Add one above!';
+      listEl.appendChild(li);
+      return;
+    }
+    for (const item of items) {
+      const li = document.createElement('li');
+      li.style.display = 'flex';
+      li.style.alignItems = 'center';
+      li.style.gap = '.5rem';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = !!item.done;
+      checkbox.addEventListener('change', () => {
+        item.done = checkbox.checked;
+        saveTodos(items);
+        render(items);
+      });
+      const span = document.createElement('span');
+      span.textContent = item.text;
+      if (item.done) span.style.textDecoration = 'line-through';
+      const removeBtn = document.createElement('button');
+      removeBtn.className = 'btn ghost';
+      removeBtn.type = 'button';
+      removeBtn.textContent = 'Remove';
+      removeBtn.addEventListener('click', () => {
+        const ix = items.findIndex(i => i.id === item.id);
+        items.splice(ix, 1);
+        saveTodos(items);
+        render(items);
+      });
+      li.append(checkbox, span, removeBtn);
+      listEl.appendChild(li);
+    }
+  }
+
+  const todos = loadTodos();
+  render(todos);
+
+  formEl.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = inputEl.value.trim();
+    if (!text) return;
+    todos.push({ id: Date.now(), text, done: false });
+    inputEl.value = '';
+    saveTodos(todos);
+    render(todos);
+    inputEl.focus();
+  });
+
+  clearDoneBtn.addEventListener('click', () => {
+    for (let i = todos.length - 1; i >= 0; i--) {
+      if (todos[i].done) todos.splice(i, 1);
+    }
+    saveTodos(todos);
+    render(todos);
+  });
+
+  // ---------------- Fetch JSON Demo ----------------
+  const loadBtn = document.getElementById('loadPosts');
+  const statusEl = document.getElementById('status');
+  const postsEl = document.getElementById('posts');
+
+  loadBtn.addEventListener('click', async () => {
+    statusEl.textContent = 'Loading…';
+    postsEl.innerHTML = '';
+    try {
+      const res = await fetch('../posts.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Network error');
+      const data = await res.json();
+      data.slice(0, 5).forEach(p => {
+        const li = document.createElement('li');
+        const title = document.createElement('strong');
+        title.textContent = p.title + ': ';
+        const body = document.createElement('span');
+        body.textContent = p.body;
+        li.append(title, body);
+        postsEl.appendChild(li);
+      });
+      statusEl.textContent = 'Loaded.';
+    } catch (err) {
+      statusEl.textContent = 'Failed to load posts.json';
+    }
+  });
+  </script>
+</body>
+</html>
